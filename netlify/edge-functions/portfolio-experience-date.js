@@ -43,20 +43,21 @@ export default async function handler(request) {
 
   const html = await upstream.text();
   let updated = html;
-  let matches = 0;
+  let foundAll = true;
 
   for (const [before, after] of patches) {
     const count = updated.split(before).length - 1;
     if (count > 0) {
       updated = updated.split(before).join(after);
-      matches += count;
+    } else {
+      foundAll = false;
     }
   }
 
   // Only return a transformed page if all expected phrases were found.
   // Otherwise, leave the upstream response intact for easy troubleshooting.
-  if (matches < patches.length) {
-    console.warn("Portfolio date update incomplete; found", matches, "of", patches.length, "expected phrases.");
+  if (!foundAll) {
+    console.warn("Portfolio date update incomplete; one or more expected phrases were not found.");
     return new Response(html, { status: upstream.status, statusText: upstream.statusText, headers: upstream.headers });
   }
 
