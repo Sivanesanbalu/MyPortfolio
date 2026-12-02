@@ -1,29 +1,9 @@
 [build]
 functions = "netlify/functions"
 
-# Serve the finished cinematic portfolio on the official Netlify hostname.
-# Keep /assets/* served directly by Netlify so existing resume links stay valid.
-# The Vercel project is the current source of the cinematic design.
-[[redirects]]
-  from = "/"
-  to = "https://siva-city-openworld.vercel.app/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/index.html"
-  to = "https://siva-city-openworld.vercel.app/"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/src/*"
-  to = "https://siva-city-openworld.vercel.app/src/:splat"
-  status = 200
-  force = true
-
-# The cinematic build references Vercel assets at /assets/*, not /src/assets/*.
-# This unforced proxy preserves existing local Netlify files such as the PDF resume.
+# The portfolio page (index.html) is served from this repository.
+# Unforced proxy: only files missing here (the 3D car model and its libraries)
+# are still fetched from the Vercel project. Local files always win.
 [[redirects]]
   from = "/assets/*"
   to = "https://siva-city-openworld.vercel.app/assets/:splat"
