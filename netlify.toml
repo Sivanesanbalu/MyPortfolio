@@ -1,11 +1,2 @@
 [build]
 functions = "netlify/functions"
-
-# The portfolio page (index.html) is served from this repository.
-# Unforced proxy: only files missing here (the 3D car model and its libraries)
-# are still fetched from the Vercel project. Local files always win.
-[[redirects]]
-  from = "/assets/*"
-  to = "https://siva-city-openworld.vercel.app/assets/:splat"
-  status = 200
-  force = false
