@@ -159,6 +159,9 @@ h3{line-height:1.15;letter-spacing:-.02em}
 .cinematic-wide .cinematic-visual img{height:100%}
 .cinematic-wide .cinematic-copy{justify-content:center}
 .cinematic-wide .cinematic-cta{margin-top:.5rem}
+.cinematic-links{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:auto}
+.cinematic-wide .cinematic-links{margin-top:.5rem}
+.cinematic-links .cinematic-cta{margin-top:0}
 .cinematic-disclaimer{margin-top:1.2rem;font-size:.74rem;color:var(--muted)}
 .up-more{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.16em}
 .up-more a{color:var(--ember)}
